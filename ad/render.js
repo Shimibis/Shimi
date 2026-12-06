@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const { spawnSync } = require('child_process');
 const fs = require('fs'), path = require('path');
-const FPS = 30, DUR = 30;
+const FPS = 30, DUR = 26;
 (async () => {
   const dir = path.join(__dirname, 'frames');
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
