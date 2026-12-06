@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Heebo"; font-weight: 400; src: url("assets/fonts/heebo-hebrew-400-normal.woff2") format("woff2"); unicode-range: U+0590-05FF, U+FB1D-FB4F, U+2000-206F; }
+      @font-face { font-family: "Heebo"; font-weight: 800; src: url("assets/fonts/heebo-hebrew-800-normal.woff2") format("woff2"); unicode-range: U+0590-05FF, U+FB1D-FB4F, U+2000-206F; }
+      @font-face { font-family: "Heebo"; font-weight: 900; src: url("assets/fonts/heebo-hebrew-900-normal.woff2") format("woff2"); unicode-range: U+0590-05FF, U+FB1D-FB4F, U+2000-206F; }
+      @font-face { font-family: "Heebo"; font-weight: 800; src: url("assets/fonts/heebo-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+      @font-face { font-family: "Heebo"; font-weight: 900; src: url("assets/fonts/heebo-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+      :root { --ink: #0b1730; --ink2: #12224a; --orange: #ff8a00; --amber: #ffb020; --white: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Heebo", sans-serif; color: var(--white); }
+      #bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 38%, #1a2f63 0%, #0b1730 62%, #060d1d 100%); }
+      #grid { position: absolute; inset: 0; opacity: 0.5;
+        background-image: linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px);
+        background-size: 90px 90px; }
+      #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; }
+      .txt { position: absolute; left: 120px; width: 768px; text-align: center; z-index: 5; line-height: 1.12; }
+      .o { color: var(--orange); }
+      #clockTxt { position: absolute; left: 0; width: 1080px; top: 322px; text-align: center; direction: ltr; z-index: 5;
+        font-weight: 900; font-size: 128px; letter-spacing: 4px; color: #ffcf8a; line-height: 1; text-shadow: 0 0 28px rgba(255,138,0,0.55); }
+      #q { top: 520px; font-weight: 900; font-size: 104px; }
+      #brand { top: 320px; font-weight: 900; font-size: 150px; color: var(--orange); }
+      #brandSub { top: 500px; font-weight: 800; font-size: 60px; line-height: 1.2; }
+      #t3a { top: 310px; font-weight: 900; font-size: 74px; white-space: nowrap; }
+      #t3b { top: 1168px; left: 120px; width: 768px; font-weight: 800; font-size: 54px; }
+      #wm { top: 810px; left: 90px; width: 900px; white-space: nowrap; font-weight: 900; font-size: 72px; }
+      #cta { top: 930px; left: 90px; width: 900px; white-space: nowrap; font-weight: 800; font-size: 50px; }
+      #pill { position: absolute; left: 190px; width: 700px; top: 1040px; height: 150px; z-index: 6;
+        display: flex; align-items: center; justify-content: center; gap: 26px; direction: ltr; }
+      #phone { font-weight: 900; font-size: 58px; color: var(--ink); letter-spacing: 1px; direction: ltr; line-height: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="20" data-track-index="0"></div>
+      <div id="grid" class="clip" data-start="0" data-duration="20" data-track-index="0"></div>
+
+      <svg id="stage" class="clip" data-start="0" data-duration="20" data-track-index="1" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff7a00"/></linearGradient>
+          <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a8"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+          <g id="hand">
+            <rect x="70" y="-46" width="520" height="92" rx="8" fill="#1d2c52"/>
+            <rect x="52" y="-50" width="30" height="100" rx="5" fill="#ffffff"/>
+            <rect x="-12" y="-42" width="84" height="84" rx="34" fill="#f1c398"/>
+            <rect x="-96" y="-38" width="120" height="26" rx="13" fill="#f1c398"/>
+            <rect x="-90" y="-8" width="116" height="26" rx="13" fill="#e9b88a"/>
+            <rect x="-62" y="18" width="92" height="28" rx="14" fill="#f4cca4" transform="rotate(8 -10 30)"/>
+          </g>
+          <g id="envelope">
+            <rect x="-150" y="-100" width="300" height="200" rx="14" fill="#f4e8d0"/>
+            <path d="M-150 -86 Q-150 -100 -136 -100 L136 -100 Q150 -100 150 -86 L0 20 Z" fill="#e8d5b0"/>
+            <path d="M-150 100 L-18 -5 M150 100 L18 -5" stroke="#d9c299" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <g id="seal"><circle cx="0" cy="20" r="30" fill="#ffb020"/><circle cx="0" cy="20" r="20" fill="none" stroke="#c97a00" stroke-width="4"/></g>
+          </g>
+        </defs>
+
+        <!-- Scene 1: the office -->
+        <g id="office">
+          <rect id="clockPanel" x="290" y="290" width="500" height="170" rx="26" fill="#0a1226" stroke="#ff8a00" stroke-width="5"/>
+          <g id="deskline"><rect x="0" y="1262" width="1080" height="6" fill="#ff8a00" opacity="0.5"/></g>
+          <g id="case">
+            <path d="M470 1058 v-34 q0 -18 18 -18 h104 q18 0 18 18 v34" fill="none" stroke="#6f86bd" stroke-width="16" stroke-linecap="round"/>
+            <rect x="330" y="1070" width="420" height="180" rx="20" fill="#1f3157"/>
+            <rect x="330" y="1130" width="420" height="8" fill="#0b1730" opacity="0.6"/>
+            <rect x="505" y="1112" width="70" height="42" rx="8" fill="#ff8a00"/>
+            <rect id="lid" x="330" y="1030" width="420" height="40" rx="14" fill="#2b4175"/>
+          </g>
+        </g>
+
+        <!-- Map layer for scenes 2-3 -->
+        <g id="map" opacity="0" data-layout-allow-overflow>
+          <path d="M-40 1180 C200 1130 340 1230 560 1190 S900 1140 1120 1200" stroke="#ffffff" stroke-opacity="0.07" stroke-width="36" fill="none"/>
+          <path d="M150 700 C220 820 160 960 230 1240" stroke="#ffffff" stroke-opacity="0.06" stroke-width="30" fill="none"/>
+          <path d="M880 900 C820 1000 900 1100 840 1260" stroke="#ffffff" stroke-opacity="0.06" stroke-width="30" fill="none"/>
+        </g>
+
+        <!-- Door (scene 3) -->
+        <g id="door" opacity="0">
+          <rect x="506" y="526" width="308" height="470" rx="10" fill="#0e1a36" stroke="#ff8a00" stroke-width="6"/>
+          <rect x="520" y="540" width="280" height="442" fill="url(#warm)"/>
+          <g id="doorGrow">
+            <g id="doorOpen">
+              <rect x="520" y="540" width="280" height="442" fill="#223a6e"/>
+              <rect x="552" y="580" width="216" height="150" rx="8" fill="none" stroke="#3a5596" stroke-width="5"/>
+              <rect x="552" y="760" width="216" height="180" rx="8" fill="none" stroke="#3a5596" stroke-width="5"/>
+              <g id="handle"><circle cx="560" cy="780" r="22" fill="#ff8a00"/><circle cx="560" cy="780" r="9" fill="#0b1730"/></g>
+            </g>
+          </g>
+        </g>
+
+        <!-- Route: one continuous orange line -->
+        <g id="routeG" data-layout-ignore>
+          <path id="rAg" class="glowp" d="M540 995 C440 1010 340 1070 250 1060" stroke="#ff8a00" stroke-width="22" fill="none" stroke-linecap="round" filter="url(#glow)" opacity="0.7"/>
+          <path id="rBg" class="glowp" d="M250 1060 C130 1048 170 900 320 880 C470 860 430 780 560 780" stroke="#ff8a00" stroke-width="22" fill="none" stroke-linecap="round" filter="url(#glow)" opacity="0.7"/>
+          <path id="rA" d="M540 995 C440 1010 340 1070 250 1060" stroke="#ffa51a" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path id="rB" d="M250 1060 C130 1048 170 900 320 880 C470 860 430 780 560 780" stroke="#ffa51a" stroke-width="12" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- pins -->
+        <g id="pinA" opacity="0"><circle cx="250" cy="1060" r="30" fill="#0b1730" stroke="#ff8a00" stroke-width="8"/><circle cx="250" cy="1060" r="11" fill="#ff8a00"/></g>
+        <text id="pinAlbl" x="250" y="1128" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="40" fill="#ffffff" opacity="0">משרד</text>
+        <circle id="pinB" cx="560" cy="780" r="26" fill="none" stroke="#ff8a00" stroke-width="8" opacity="0"/>
+
+        <!-- Logo badge (scene 4) -->
+        <g id="badge" opacity="0">
+          <circle cx="540" cy="560" r="222" fill="#12224a"/>
+          <circle cx="540" cy="560" r="222" fill="none" stroke="#ff8a00" stroke-width="12" filter="url(#glow)" opacity="0.8"/>
+          <circle id="ring" cx="540" cy="560" r="222" fill="none" stroke="url(#og)" stroke-width="14" transform="rotate(-90 540 560)"/>
+        </g>
+
+
+        <!-- the envelope, persistent across all scenes -->
+        <g id="env"><use href="#envelope"/></g>
+
+        <!-- check (made from the line) -->
+        <g id="checkG" opacity="0">
+          <path id="chkU" d="M450 560 L520 630 L650 480" stroke="#0b1730" stroke-width="52" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="chkG" d="M450 560 L520 630 L650 480" stroke="#ff8a00" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="0.8"/>
+          <path id="chk" d="M450 560 L520 630 L650 480" stroke="#ffa51a" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- hands -->
+        <g id="hand1" opacity="0" data-layout-allow-overflow><use href="#hand"/></g>
+        <g id="hand2" opacity="0" data-layout-allow-overflow><use href="#hand"/></g>
+        <g id="hand3" opacity="0" data-layout-allow-overflow><use href="#hand"/></g>
+
+        <!-- speed streaks -->
+        <g id="streaks" opacity="0" stroke="#ff8a00" stroke-width="6" stroke-linecap="round">
+          <line x1="700" y1="940" x2="1000" y2="940"/><line x1="780" y1="1010" x2="1060" y2="1010"/><line x1="660" y1="1080" x2="960" y2="1080"/>
+        </g>
+
+        <!-- whatsapp icon -->
+        <rect id="pillBg" x="190" y="1040" width="700" height="150" rx="75" fill="#ffffff" opacity="0"/>
+        <g id="wa" opacity="0" transform="translate(45 -8)">
+          <circle cx="270" cy="1123" r="52" fill="#25d366"/>
+          <path d="M270 1088 a35 35 0 0 0 -30 52 l-6 20 21 -6 a35 35 0 1 0 15 -66z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M258 1112 q-2 14 16 26 q10 6 17 0 l-1 -8 -10 -4 -5 4 q-7 -3 -11 -10 l4 -5 -4 -10 -7 2 q-4 2 1 5z" fill="#fff"/>
+        </g>
+      </svg>
+
+      <!-- text layers -->
+      <div id="clockTxt" class="clip" data-start="0" data-duration="4.4" data-track-index="2">16<span id="colon">:</span>47</div>
+      <div id="q" class="txt clip" data-start="0.8" data-duration="3.6" data-track-index="3">מי יכול למסור<br />את זה <span class="o">עוד היום?</span></div>
+
+      <div id="brand" class="txt clip" data-start="4.1" data-duration="3.9" data-track-index="2">איתי-צ׳יק</div>
+      <div id="brandSub" class="txt clip" data-start="4.1" data-duration="3.9" data-track-index="3">שליחויות משפטיות<br />למשרדי עורכי דין בשרון</div>
+
+      <div id="t3a" class="txt clip" data-start="8.0" data-duration="6.0" data-track-index="2">איתי אוסף מהמשרד,<br /><span class="o">מוסר ליעד</span></div>
+      <div id="t3b" class="txt clip" data-start="9.6" data-duration="4.4" data-track-index="3">באופן אישי ובדיסקרטיות</div>
+
+      <div id="wm" class="txt clip" data-start="15.2" data-duration="4.8" data-track-index="2"><span class="o">איתי-צ׳יק</span> שליחויות</div>
+      <div id="cta" class="txt clip" data-start="15.5" data-duration="4.5" data-track-index="3">צריכים שליחות? <span class="o">כתבו לאיתי</span></div>
+      <div id="pill" class="clip" data-start="15.9" data-duration="4.1" data-track-index="4">
+        <div style="width:120px;height:88px"></div>
+        <div id="phone">054-6204066</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const T = gsap.timeline({ paused: true });
+      const FT = (t,a,b,p)=>T.fromTo(t,a,{...b,immediateRender:false},p);
+      const $ = (s) => document.querySelector(s);
+      const ENV = "#env";
+
+      // ---- helpers ----
+      const N = 48;
+      const rideKeys = (pathEl, dur, easeName, extra) => {
+        const L = pathEl.getTotalLength();
+        const e = gsap.parseEase(easeName);
+        const keys = [];
+        for (let i = 1; i <= N; i++) {
+          const p = e(i / N);
+          const pt = pathEl.getPointAtLength(p * L);
+          keys.push({ x: pt.x, y: pt.y, duration: dur / N, ease: "none", ...(extra ? extra(p, pt) : {}) });
+        }
+        const off = [];
+        for (let i = 1; i <= N; i++) off.push({ strokeDashoffset: L * (1 - e(i / N)), duration: dur / N, ease: "none" });
+        return { L, keys, off };
+      };
+      const lenA = $("#rA").getTotalLength(), lenB = $("#rB").getTotalLength();
+      [["#rA", lenA], ["#rAg", lenA], ["#rB", lenB], ["#rBg", lenB]].forEach(([s, L]) => gsap.set(s, { strokeDasharray: L, strokeDashoffset: L }));
+      const lenC = $("#chk").getTotalLength();
+      ["#chk", "#chkG", "#chkU"].forEach((s) => gsap.set(s, { strokeDasharray: lenC, strokeDashoffset: lenC }));
+      const lenR = 2 * Math.PI * 222;
+      gsap.set("#ring", { strokeDasharray: lenR, strokeDashoffset: lenR });
+
+      // ---- initial state ----
+      gsap.set(["#rA","#rAg","#rB","#rBg"], { opacity: 0 });
+      gsap.set(["#badge", "#pillBg"], { transformBox: "fill-box", transformOrigin: "50% 50%" });
+      gsap.set(ENV, { x: 540, y: 985, scale: 1, rotation: 0, svgOrigin: "0 0", transformOrigin: "0 0", opacity: 0 });
+      gsap.set("#lid", { svgOrigin: "540 1070", scaleY: 3.1 });
+      gsap.set(["#hand1", "#hand2", "#hand3"], { x: 1400, y: 900, transformOrigin: "0 0", opacity: 0 });
+      gsap.set("#doorGrow", { svgOrigin: "560 780", scale: 0.04, opacity: 0 });
+      gsap.set("#doorOpen", { svgOrigin: "800 760", scaleX: 1 });
+      gsap.set("#handle", { opacity: 0 });
+      gsap.set(["#q", "#brand", "#brandSub", "#t3a", "#t3b", "#wm", "#cta", "#pill"], { opacity: 0 });
+
+      // ================= SCENE 1 (0-4) =================
+      FT("#clockPanel", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+      FT("#clockTxt", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.05);
+      // blinking colon (finite, seek-safe)
+      for (let t = 0.5; t < 4.2; t += 1) T.to("#colon", { opacity: 0.15, duration: 0.01 }, t).to("#colon", { opacity: 1, duration: 0.01 }, t + 0.5);
+      FT("#office", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+
+      // hand 1 closes the case, then brings the envelope
+      FT("#hand1", { x: 1350, y: 1000, opacity: 1 }, { opacity: 1, x: 760, y: 1000, duration: 0.45, ease: "power3.out" }, 0.1);
+      FT("#lid", { scaleY: 3.1 }, { scaleY: 1, duration: 0.3, ease: "power3.in" }, 0.5);
+      FT("#hand1", { x: 760, y: 1000 }, { opacity: 1, x: 1350, y: 700, duration: 0.45, ease: "power2.in" }, 0.85);
+      // second trip with the envelope
+      FT(ENV, { x: 1200, y: 700, opacity: 1 }, { x: 1200, y: 700, opacity: 1, duration: 0.01 }, 1.25);
+      FT("#hand1", { x: 1350, y: 700 }, { opacity: 1, x: 690, y: 985, duration: 0.65, ease: "power3.out" }, 1.3);
+      FT(ENV, { x: 1200, y: 700 }, { x: 540, y: 985, duration: 0.65, ease: "power3.out" }, 1.3);
+      FT(ENV, { rotation: 6 }, { rotation: -3, duration: 0.65, ease: "power3.out" }, 1.3);
+      FT("#hand1", { x: 690, y: 985 }, { opacity: 1, x: 1350, y: 985, duration: 0.4, ease: "power2.in" }, 2.15);
+      FT("#q", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.8);
+
+      // ================= SCENE 2 (4-8) =================
+      T.to(["#clockPanel", "#clockTxt"], { opacity: 0, y: -40, duration: 0.3, ease: "power2.in" }, 4.0);
+      T.to("#q", { opacity: 0, y: -40, duration: 0.3, ease: "power2.in" }, 4.0);
+      T.to("#case", { opacity: 0, y: 60, duration: 0.4, ease: "power2.in" }, 4.1);
+      T.to("#deskline", { opacity: 0, duration: 0.4 }, 4.1);
+      FT("#map", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 4.4);
+      FT("#brand", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 4.15);
+      FT("#brandSub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.6);
+
+      // courier hand takes the envelope (envelope still at 540,985 pinched on right edge)
+      FT("#hand2", { x: 1400, y: 985, opacity: 1 }, { opacity: 1, x: 690, y: 985, duration: 0.3, ease: "power3.out" }, 3.95);
+      // envelope + line travel the first leg, fast
+      const legA = rideKeys($("#rA"), 1.9, "power3.inOut");
+      FT(ENV, { scale: 1, rotation: -3 }, { scale: 0.55, rotation: 0, duration: 1.9, ease: "power2.inOut" }, 4.4);
+      FT(ENV, { x: 540, y: 985 }, { keyframes: legA.keys.map((k) => ({ ...k, y: k.y - 0, x: k.x })), }, 4.4);
+      const legAh = rideKeys($("#rA"), 1.9, "power3.inOut");
+      FT("#hand2", { x: 690, y: 985 }, { opacity: 1, keyframes: legAh.keys.map((k) => ({ x: k.x + 150, y: k.y, duration: k.duration, ease: "none" })) }, 4.4);
+      T.set(["#rA"], { opacity: 1 }, 4.4); T.set("#rAg", { opacity: 0.7 }, 4.4);
+      T.to(["#rA", "#rAg"], { keyframes: legA.off }, 4.4);
+      FT("#streaks", { opacity: 0 }, { opacity: 0.9, duration: 0.15 }, 4.45).to("#streaks", { opacity: 0, duration: 0.4 }, 4.65);
+      T.to("#hand2", { x: 1500, duration: 0.35, ease: "power2.in" }, 6.4);
+      FT("#pinA", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, svgOrigin: "250 1060", duration: 0.4, ease: "back.out(2.4)" }, 6.2);
+      FT("#pinAlbl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.5);
+      T.to(["#brand", "#brandSub"], { opacity: 0, y: -30, duration: 0.35, ease: "power2.in" }, 7.65);
+
+      // ================= SCENE 3 (8-14) =================
+      FT("#t3a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 8.1);
+      FT("#pinB", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, svgOrigin: "560 780", duration: 0.4, ease: "back.out(2)" }, 8.3);
+      const legB = rideKeys($("#rB"), 2.2, "power2.inOut");
+      FT(ENV, { x: 250, y: 1060 }, { keyframes: legB.keys.map((k) => ({ x: k.x, y: k.y, duration: k.duration, ease: "none" })) }, 8.2);
+      T.set("#rB", { opacity: 1 }, 8.2); T.set("#rBg", { opacity: 0.7 }, 8.2);
+      T.to(["#rB", "#rBg"], { keyframes: legB.off }, 8.2);
+      FT("#t3b", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 9.7);
+      // second point becomes the door handle
+      FT("#door", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 10.3);
+      FT("#doorGrow", { scale: 0.04, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.3)" }, 10.35);
+      FT("#handle", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 10.7);
+      T.to("#pinB", { opacity: 0, duration: 0.15 }, 10.7);
+      // door opens
+      FT("#doorOpen", { scaleX: 1 }, { scaleX: 0.16, duration: 0.7, ease: "power3.inOut" }, 11.0);
+      // courier hand pinches the envelope (left side) and presents it
+      FT("#hand3", { x: -420, y: 780, opacity: 1, scaleX: -1 }, { opacity: 1, x: 470, y: 780, duration: 0.5, ease: "power3.out" }, 10.45);
+      FT("#hand3", { x: 470, y: 780 }, { opacity: 1, x: 595, y: 800, duration: 0.7, ease: "power2.inOut" }, 11.1);
+      FT(ENV, { x: 560, y: 780 }, { x: 680, y: 800, duration: 0.7, ease: "power2.inOut" }, 11.1);
+      // recipient hand arrives from the right
+      FT("#hand1", { x: 1350, y: 800, opacity: 1 }, { opacity: 1, x: 765, y: 800, duration: 0.55, ease: "power3.out" }, 11.5);
+      // pass: pause then courier lets go
+      FT(ENV, { scale: 0.55 }, { scale: 0.6, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 12.05);
+      FT("#hand3", { x: 595, y: 800 }, { opacity: 1, x: -460, y: 800, duration: 0.7, ease: "power2.in" }, 12.4);
+
+      // ================= SCENE 4 (14-20) =================
+      T.to(["#t3a", "#t3b"], { opacity: 0, y: -30, duration: 0.35, ease: "power2.in" }, 13.75);
+      T.to(["#door", "#map", "#pinA", "#pinAlbl"], { opacity: 0, duration: 0.5 }, 14.0);
+      FT("#hand1", { x: 765, y: 800 }, { opacity: 1, x: 1500, y: 800, duration: 0.55, ease: "power2.in" }, 13.95);
+      FT(ENV, { x: 680, y: 800, scale: 0.6 }, { x: 540, y: 560, scale: 1.0, duration: 0.8, ease: "power3.inOut" }, 14.0);
+      FT(ENV, { rotation: 0 }, { rotation: 0, duration: 0.01 }, 14.0);
+      // the line folds in toward the envelope
+      FT("#routeG", { opacity: 1, scale: 1, svgOrigin: "540 700" }, { opacity: 0, scale: 0.25, duration: 0.9, ease: "power3.in" }, 14.1);
+      FT("#badge", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 14.1);
+      T.to("#ring", { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 14.4);
+      FT("#checkG", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 15.0);
+      T.to(["#chk", "#chkG", "#chkU"], { strokeDashoffset: 0, duration: 0.45, ease: "power3.out" }, 15.0);
+      FT("#badge", { scale: 1 }, { scale: 1.05, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, 15.4);
+      FT("#wm", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 15.3);
+      FT("#cta", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 15.65);
+      FT("#pill", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 16.0);
+      FT("#pillBg", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 15.9);
+      FT("#wa", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 15.95);
+
+      window.__timelines["main"] = T;
+      T.seek(0);
+    </script>
+  </body>
+</html>
