@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>איתי-צ'יק שליחויות – פרסומת</title>
+<style>
+  :root{--bg:#0a0a0a;--or:#ff8a00;--gold:#ffc24a;--cream:#f6e7c8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden;font-family:"Liberation Sans","Arial",sans-serif;font-weight:700;color:#fff}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(ellipse 900px 700px at 50% 55%,rgba(255,138,0,.28),transparent 70%),#0a0a0a}
+  .scene{position:absolute;inset:0;opacity:0}
+  .abs{position:absolute}
+  .center{left:0;right:0;text-align:center}
+  .big{font-size:112px;line-height:1.18;letter-spacing:-1px}
+  .or{color:var(--or)} .gold{color:var(--gold)}
+  .glow{text-shadow:0 0 40px rgba(255,138,0,.7)}
+  .ring{position:absolute;border-radius:50%;border:14px solid var(--gold);
+    box-shadow:0 0 60px rgba(255,160,0,.7),inset 0 0 60px rgba(255,160,0,.5);
+    background:radial-gradient(circle at 35% 30%,#ffb340,#e06a00 70%)}
+  .word{display:inline-block;opacity:0}
+  .card{position:absolute;left:70px;right:70px;height:300px;border-radius:44px;
+    background:linear-gradient(135deg,rgba(255,150,0,.22),rgba(255,150,0,.05));
+    border:3px solid rgba(255,194,74,.7);box-shadow:0 0 50px rgba(255,138,0,.35);
+    display:flex;align-items:center;gap:44px;padding:0 56px;opacity:0}
+  .card svg{width:170px;height:170px;flex:none}
+  .card .t{font-size:78px;line-height:1.15}
+  .card .s{font-size:44px;color:var(--gold);margin-top:10px;font-weight:400}
+  #phone{direction:ltr;font-size:152px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx" width="1080" height="1920" class="abs" style="left:0;top:0"></canvas>
+
+  <!-- S1: urgency -->
+  <div class="scene" id="s1">
+    <svg class="abs" id="clock" style="left:290px;top:300px" width="500" height="500" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="92" fill="none" stroke="#ffc24a" stroke-width="6"/>
+      <circle cx="100" cy="100" r="92" fill="none" stroke="#ff8a00" stroke-width="6" id="arc" stroke-dasharray="578" stroke-dashoffset="578" transform="rotate(-90 100 100)"/>
+      <g id="hand"><line x1="100" y1="100" x2="100" y2="34" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+      <circle cx="100" cy="100" r="9" fill="#ffc24a"/>
+    </svg>
+    <div class="abs" id="doc" style="left:340px;top:860px;width:400px;height:300px;border-radius:24px;background:#f6e7c8;box-shadow:0 0 70px rgba(255,138,0,.6);color:#111;transform-origin:50% 50%">
+      <div class="abs" style="right:26px;top:24px;font-size:54px;color:#d41c1c;border:6px solid #d41c1c;padding:0 22px;border-radius:12px;transform:rotate(-7deg)">דחוף</div>
+      <div class="abs" style="left:34px;right:34px;top:130px;height:14px;background:#bba67c;border-radius:7px"></div>
+      <div class="abs" style="left:34px;right:120px;top:170px;height:14px;background:#bba67c;border-radius:7px"></div>
+      <div class="abs" style="left:34px;right:70px;top:210px;height:14px;background:#bba67c;border-radius:7px"></div>
+    </div>
+    <div class="abs center big glow" id="q1" style="top:1290px;padding:0 70px"></div>
+  </div>
+
+  <!-- S2: logo reveal -->
+  <div class="scene" id="s2">
+    <img id="logo" src="assets/logo.png" class="abs" style="left:-60px;top:360px;width:1200px;mix-blend-mode:screen;transform-origin:50% 50%;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 68%,transparent 80%);mask-image:radial-gradient(circle at 50% 50%,#000 68%,transparent 80%)">
+    <div class="abs center gold glow" id="tag2" style="top:1500px;font-size:72px;line-height:1.3;padding:0 60px">שליחויות משפטיות בשרון<br>ובכל הארץ</div>
+  </div>
+
+  <!-- S3: personal delivery -->
+  <div class="scene" id="s3">
+    <div class="ring" id="r3" style="left:140px;top:380px;width:800px;height:800px"></div>
+    <div class="abs" id="carwrap" style="left:140px;top:380px;width:800px;height:800px;border-radius:50%;overflow:hidden">
+      <img id="car" src="assets/car.png" class="abs" style="left:-40px;top:200px;width:880px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 50%,transparent 74%);mask-image:radial-gradient(ellipse at 50% 50%,#000 50%,transparent 74%)">
+    </div>
+    <svg class="abs" style="left:0;top:1230px" width="1080" height="260" viewBox="0 0 1080 260">
+      <path id="route" d="M80 200 C 300 20, 520 240, 760 90 S 960 60 1000 120" fill="none" stroke="#ffc24a" stroke-width="8" stroke-dasharray="26 18" stroke-linecap="round"/>
+      <g id="pinA"><path d="M80 170 a26 26 0 1 1 0.1 0 l-0.1 0 z M80 205 l-24 -34 a30 30 0 1 1 48 0 z" fill="#ff8a00"/><circle cx="80" cy="150" r="11" fill="#0a0a0a"/></g>
+      <g id="pinB"><path d="M1000 90 l-24 -34 a30 30 0 1 1 48 0 z" fill="#ff8a00"/><circle cx="1000" cy="62" r="11" fill="#0a0a0a"/></g>
+    </svg>
+    <div class="abs center big glow" id="t3" style="top:1530px;padding:0 70px;font-size:96px">מסירה אישית<br><span class="or">ישר ליד הנמען</span></div>
+  </div>
+
+  <!-- S4: benefits -->
+  <div class="scene" id="s4">
+    <div class="abs center gold" style="top:150px;font-size:84px">למה איתי-צ'יק?</div>
+    <div class="card" id="c1" style="top:340px">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#ffc24a" stroke-width="4" stroke-linejoin="round"><path d="M10 52l16-12 16 8 14-6 18 10-18 18-14-4-16 8z"/><path d="M52 42l16-12 22 14"/></svg>
+      <div><div class="t">שירות אישי<br>ומקצועי</div></div>
+    </div>
+    <div class="card" id="c2" style="top:700px">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#ffc24a" stroke-width="4" stroke-linecap="round"><circle cx="54" cy="56" r="30"/><path d="M54 56V38M44 18h20M82 26l-6 6M8 40h22M4 54h20M10 68h22"/></svg>
+      <div><div class="t">מהירות וזמינות<br>גבוהה</div></div>
+    </div>
+    <div class="card" id="c3" style="top:1060px">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#ffc24a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 8l36 12v26c0 24-16 40-36 48-20-8-36-24-36-48V20z"/><path id="chk" d="M32 50l14 14 24-28"/></svg>
+      <div><div class="t">אמינות<br>ודיסקרטיות</div></div>
+    </div>
+    <div class="abs center or glow" id="t4" style="top:1480px;font-size:70px;line-height:1.3;padding:0 70px">חבילות ושירותים מהירים<br>בכל הארץ</div>
+  </div>
+
+  <!-- S5: CTA -->
+  <div class="scene" id="s5">
+    <div class="abs center big glow" id="cta1" style="top:280px;font-size:120px">חייגו עכשיו</div>
+    <div class="abs center gold" id="cta2" style="top:470px;font-size:64px">איתי-צ'יק שליחויות</div>
+    <div class="abs" id="pill" style="left:50px;right:50px;top:700px;height:260px;border-radius:130px;border:5px solid var(--gold);background:linear-gradient(90deg,#7a3a00,#ff8a00 50%,#7a3a00);box-shadow:0 0 90px rgba(255,138,0,.8)">
+      <div class="abs center" id="phone" style="top:50px">054-6204066</div>
+    </div>
+    <div class="abs center" id="icons" style="top:1060px;display:flex;justify-content:center;gap:90px">
+      <svg width="190" height="190" viewBox="0 0 100 100" fill="none" stroke="#ffc24a" stroke-width="5" stroke-linecap="round"><path d="M26 18l12 4 2 14-8 6c4 10 10 16 20 22l6-8 14 2 4 12c-4 10-14 14-24 10C28 74 16 52 18 32c0-8 4-12 8-14z" fill="#ffc24a" stroke="none"/><path d="M60 18c14 2 22 10 24 24M60 30c8 2 12 6 14 14"/></svg>
+      <svg width="190" height="190" viewBox="0 0 100 100" fill="none" stroke="#ffc24a" stroke-width="5" stroke-linecap="round"><path d="M50 10a38 38 0 1 1-18 72L10 90l8-21A38 38 0 0 1 50 10z"/><path d="M36 32c-4 8 2 22 16 30 6 3 12 2 14-3l-8-5-4 3c-4-2-8-6-10-12l3-4z" fill="#ffc24a" stroke="none"/></svg>
+    </div>
+    <div class="abs center" id="foot" style="top:1400px;font-size:58px;line-height:1.4;color:#f6e7c8;padding:0 80px">שליחויות משפטיות · חבילות ושירותים מהירים<br>בכל הארץ</div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const back=x=>{x=clamp(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,d)=>clamp((t-a)/d);
+const D=30;
+// scene windows [start,end] with 0.4s crossfades
+const W={s1:[0,5],s2:[5,10],s3:[10,14],s4:[14,24],s5:[24,30]};
+function sceneOpacity(k,t){const [a,b]=W[k];const f=.4;
+  const inn=k==='s1'?1:seg(t,a-f/2,f), out=k==='s5'?1:1-seg(t,b-f/2,f);return Math.min(inn,out);}
+
+// background particles (deterministic)
+const P=Array.from({length:70},(_,i)=>{let s=(i+1)*9301%233280;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  return{x:r()*1080,y:r()*1920,v:20+r()*60,z:1+r()*3,p:r()*6.28}});
+const ctx=$('fx').getContext('2d');
+function bg(t){ctx.clearRect(0,0,1080,1920);
+  for(const p of P){const y=(p.y-p.v*t+3840)%1920;ctx.globalAlpha=.25+.25*Math.sin(t*2+p.p);
+    ctx.fillStyle='#ffb340';ctx.beginPath();ctx.arc(p.x+Math.sin(t+p.p)*20,y,p.z,0,6.28);ctx.fill();}
+  ctx.globalAlpha=1;}
+
+const q1words=[...'מסמך משפטי שחייב להגיע היום?'.split(' ')];
+$('q1').innerHTML=q1words.map(w=>`<span class="word">${w}</span>`).join(' ');
+const q1=[...document.querySelectorAll('#q1 .word')];
+
+function seek(t){
+  bg(t);
+  for(const k in W)$(k).style.opacity=sceneOpacity(k,t);
+
+  // S1
+  {const u=t;
+   $('arc').style.strokeDashoffset=578*(1-clamp(u/4.2));
+   $('hand').setAttribute('transform',`rotate(${u*360*1.2} 100 100)`);
+   const shake=u>.6?Math.sin(u*40)*5*(1-seg(u,4,1)):0;
+   const dp=back(seg(u,.2,.7));
+   $('doc').style.transform=`translateX(${shake}px) scale(${dp}) rotate(${Math.sin(u*30)*1.2}deg)`;
+   $('clock').style.opacity=ease(seg(u,0,.4));
+   q1.forEach((w,i)=>{const p=ease(seg(u,1.1+i*.38,.35));w.style.opacity=p;w.style.transform=`translateY(${(1-p)*40}px)`;});
+   $('s1').style.transform=`scale(${1+.03*seg(u,0,5)})`;}
+
+  // S2
+  {const u=t-5;const p=back(seg(u,.3,1.1));
+   $('logo').style.transform=`scale(${.6+.4*p})`;
+   $('logo').style.opacity=ease(seg(u,.2,.7));
+   $('logo').style.filter=`brightness(${1+.6*Math.max(0,1-seg(u,.9,.9))})`;
+   const q=ease(seg(u,2.1,.7));$('tag2').style.opacity=q;$('tag2').style.transform=`translateY(${(1-q)*50}px)`;}
+
+  // S3
+  {const u=t-10;
+   $('r3').style.transform=`scale(${back(seg(u,0,.7))})`;
+   $('car').style.left=(-420+460*ease(seg(u,.2,1.4)))+'px';
+   const L=$('route').getTotalLength();
+   $('route').style.strokeDashoffset=0;
+   $('route').style.opacity=ease(seg(u,1.2,.6));
+   $('pinA').style.transform=`scale(${back(seg(u,1.2,.5))})`;$('pinA').style.transformOrigin='80px 200px';
+   $('pinB').style.transform=`scale(${back(seg(u,1.9,.5))})`;$('pinB').style.transformOrigin='1000px 100px';
+   const q=ease(seg(u,1.3,.6));$('t3').style.opacity=q;$('t3').style.transform=`translateY(${(1-q)*50}px)`;}
+
+  // S4
+  {const u=t-14;
+   ['c1','c2','c3'].forEach((id,i)=>{const e=$(id);const p=back(seg(u,.4+i*2.5,.7));
+     e.style.opacity=ease(seg(u,.4+i*2.5,.4));
+     e.style.transform=`translateX(${(1-p)*700}px)`;
+     const pulse=seg(u,.9+i*2.5,.6);e.style.boxShadow=`0 0 ${50+60*Math.sin(pulse*3.14)}px rgba(255,138,0,.5)`;});
+   const c=$('chk');c.setAttribute('stroke-dasharray','60');c.setAttribute('stroke-dashoffset',60*(1-seg(u,5.6,.6)));
+   const q=ease(seg(u,7.4,.8));$('t4').style.opacity=q;$('t4').style.transform=`translateY(${(1-q)*40}px)`;}
+
+  // S5
+  {const u=t-24;
+   const a=ease(seg(u,.1,.6));$('cta1').style.opacity=a;$('cta1').style.transform=`scale(${.8+.2*back(seg(u,.1,.7))})`;
+   $('cta2').style.opacity=ease(seg(u,.7,.5));
+   const p=back(seg(u,1,.8));$('pill').style.transform=`scale(${p})`;$('pill').style.opacity=ease(seg(u,1,.3));
+   const pulse=1+.025*Math.sin(u*5);$('pill').style.transform=`scale(${p*(u>2?pulse:1)})`;
+   $('icons').style.opacity=ease(seg(u,2,.5));$('icons').style.transform=`translateY(${(1-ease(seg(u,2,.5)))*40}px)`;
+   $('foot').style.opacity=ease(seg(u,2.8,.6));}
+}
+window.seek=seek;seek(0);
+</script>
+</body>
+</html>
