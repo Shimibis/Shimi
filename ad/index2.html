@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>איתי-צ'יק שליחויות – פרסומת דינמית</title>
+<style>
+  :root{--bg:#0a0a0a;--or:#ff8a00;--gold:#ffc24a;--cream:#f6e7c8;--b:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;background:#000;overflow:hidden;font-family:"Liberation Sans","Arial",sans-serif;font-weight:700;color:#fff}
+  #cam{position:absolute;inset:0;overflow:hidden;background:#0a0a0a;transform-origin:50% 50%}
+  canvas{position:absolute;left:0;top:0;pointer-events:none}
+  .scene{position:absolute;inset:0;opacity:0;transform-origin:50% 50%}
+  .abs{position:absolute}
+  .center{left:0;right:0;text-align:center}
+  .kw{position:absolute;left:30px;right:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;line-height:1.15}
+  .kw span{display:inline-block;opacity:0;transform-origin:50% 60%;will-change:transform}
+  .glow{text-shadow:0 0 calc(24px + 50px*var(--b)) rgba(255,138,0,.85),0 0 6px rgba(255,160,0,.5)}
+  .or{color:var(--or)} .gold{color:var(--gold)}
+  .ring{position:absolute;border-radius:50%;border:14px solid var(--gold);
+    box-shadow:0 0 calc(50px + 60px*var(--b)) rgba(255,160,0,.8),inset 0 0 60px rgba(255,160,0,.5);
+    background:radial-gradient(circle at 35% 30%,#ffb340,#e06a00 70%)}
+  .card{position:absolute;left:70px;right:70px;height:300px;border-radius:44px;
+    background:linear-gradient(135deg,rgba(255,150,0,.28),rgba(255,150,0,.06));
+    border:3px solid rgba(255,194,74,.85);
+    display:flex;align-items:center;gap:44px;padding:0 56px;opacity:0;overflow:hidden}
+  .card svg{width:170px;height:170px;flex:none}
+  .card .t{font-size:80px;line-height:1.15}
+  .card .sw{position:absolute;top:-20px;bottom:-20px;width:140px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+  #flash{position:absolute;inset:0;background:radial-gradient(circle,#fff 0%,#ffd28a 45%,#ff8a00 100%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+  #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,0,0,.75) 100%)}
+  #alert{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(255,30,20,.75) 100%);opacity:0}
+  #fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+  #scan{position:absolute;inset:0;pointer-events:none;opacity:.07;background:repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 5px)}
+  .rip{position:absolute;border-radius:140px;border:5px solid var(--gold);opacity:0}
+  #phone{direction:ltr;display:flex;justify-content:center;align-items:center;font-size:132px;letter-spacing:1px;gap:14px}
+  #phone span{display:inline-block;opacity:0}
+</style>
+</head>
+<body>
+<div id="cam">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="grid" class="abs" style="inset:0;opacity:0;background:repeating-linear-gradient(0deg,rgba(255,150,0,.13) 0 2px,transparent 2px 120px),repeating-linear-gradient(90deg,rgba(255,150,0,.1) 0 2px,transparent 2px 120px)"></div>
+
+  <!-- S1 urgency -->
+  <div class="scene" id="s1">
+    <div class="abs center glow" id="timer" style="top:130px;font-family:'Liberation Mono',monospace;font-size:176px;color:#ff4a3a;direction:ltr">00:05.00</div>
+    <div class="abs" id="doc" style="left:260px;top:520px;width:560px;height:400px;border-radius:30px;background:#f6e7c8;box-shadow:0 0 90px rgba(255,138,0,.7);color:#111;transform-origin:50% 50%">
+      <div class="abs" id="stamp" style="left:110px;top:60px;font-size:130px;color:#d41c1c;border:12px solid #d41c1c;padding:0 34px;border-radius:20px;opacity:0;background:rgba(246,231,200,.9)">דחוף</div>
+      <div class="abs" style="left:50px;right:50px;top:240px;height:20px;background:#bba67c;border-radius:10px"></div>
+      <div class="abs" style="left:50px;right:170px;top:290px;height:20px;background:#bba67c;border-radius:10px"></div>
+      <div class="abs" style="left:50px;right:100px;top:340px;height:20px;background:#bba67c;border-radius:10px"></div>
+    </div>
+    <div class="kw glow" id="q1" style="top:1060px;font-size:128px"></div>
+    <div class="kw glow gold" id="calm" style="top:1120px;font-size:170px"></div>
+  </div>
+
+  <!-- S2 logo -->
+  <div class="scene" id="s2">
+    <div id="logoWrap" class="abs" style="left:-60px;top:330px;width:1200px;height:1200px;overflow:hidden;transform-origin:50% 50%;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 68%,transparent 80%);mask-image:radial-gradient(circle at 50% 50%,#000 68%,transparent 80%)">
+      <img id="logo" src="assets/logo.png" class="abs" style="left:0;top:0;width:1200px;mix-blend-mode:screen">
+      <div id="sweep" class="abs" style="top:-50px;bottom:-50px;width:220px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);mix-blend-mode:overlay"></div>
+    </div>
+    <div class="kw glow gold" id="tag2" style="top:1560px;font-size:84px"></div>
+  </div>
+
+  <!-- S3 delivery -->
+  <div class="scene" id="s3">
+    <div class="ring" id="r3" style="left:190px;top:240px;width:700px;height:700px;overflow:hidden">
+      <img id="env" src="assets/env.png" class="abs" style="left:-14px;top:-14px;width:700px;height:700px;border-radius:50%">
+    </div>
+    <img id="car" src="assets/car.png" class="abs" style="left:1300px;top:1010px;width:820px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 50%,transparent 74%);mask-image:radial-gradient(ellipse at 50% 50%,#000 50%,transparent 74%)">
+    <div class="kw glow" id="t3a" style="top:1530px;font-size:120px"></div>
+    <div class="kw glow or" id="t3b" style="top:1680px;font-size:104px"></div>
+  </div>
+
+  <!-- S4 benefits -->
+  <div class="scene" id="s4">
+    <div class="kw glow gold" id="t4" style="top:120px;font-size:96px"></div>
+    <div class="card" id="c1" style="top:330px"><div class="sw"></div>
+      <svg viewBox="0 0 100 100" fill="none" stroke="#ffc24a" stroke-width="4" stroke-linejoin="round"><path d="M10 52l16-12 16 8 14-6 18 10-18 18-14-4-16 8z"/><path d="M52 42l16-12 22 14"/></svg>
+      <div class="t">שירות אישי<br>ומקצועי</div></div>
+    <div class="card" id="c2" style="top:700px"><div class="sw"></div>
+      <svg viewBox="0 0 100 100" fill="none" stroke="#ffc24a" stroke-width="4" stroke-linecap="round"><circle cx="54" cy="56" r="30"/><path id="hand2" d="M54 56V38M44 18h20M82 26l-6 6M8 40h22M4 54h20M10 68h22"/></svg>
+      <div class="t">מהירות וזמינות<br>גבוהה</div></div>
+    <div class="card" id="c3" style="top:1070px"><div class="sw"></div>
+      <svg viewBox="0 0 100 100" fill="none" stroke="#ffc24a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 8l36 12v26c0 24-16 40-36 48-20-8-36-24-36-48V20z"/><path id="chk" d="M32 50l14 14 24-28"/></svg>
+      <div class="t">אמינות<br>ודיסקרטיות</div></div>
+    <div class="kw glow gold" id="brand4" style="top:1470px;font-size:112px"></div>
+  </div>
+
+  <!-- S5 CTA -->
+  <div class="scene" id="s5">
+    <div class="kw glow" id="cta1" style="top:250px;font-size:156px"></div>
+    <div class="kw glow gold" id="cta2" style="top:470px;font-size:70px"></div>
+    <div class="rip" id="rp0" style="left:50px;right:50px;top:650px;height:280px"></div>
+    <div class="rip" id="rp1" style="left:50px;right:50px;top:650px;height:280px"></div>
+    <div class="rip" id="rp2" style="left:50px;right:50px;top:650px;height:280px"></div>
+    <div class="abs" id="pill" style="left:50px;right:50px;top:650px;height:280px;border-radius:140px;border:6px solid var(--gold);background:linear-gradient(90deg,#7a3a00,#ff8a00 50%,#7a3a00);overflow:hidden;box-shadow:0 0 calc(60px + 70px*var(--b)) rgba(255,138,0,.9)">
+      <div id="phone" class="abs" style="left:0;right:0;top:56px"><span id="p1">054</span><span id="pd" style="opacity:0">-</span><span id="p2">620</span><span id="p3">4066</span></div>
+      <div id="psweep" class="abs" style="top:-20px;bottom:-20px;width:160px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg)"></div>
+    </div>
+    <div class="abs center" id="icons" style="top:1030px;display:flex;justify-content:center;gap:100px">
+      <svg id="ic1" width="200" height="200" viewBox="0 0 100 100" fill="none" stroke="#ffc24a" stroke-width="5" stroke-linecap="round"><path d="M26 18l12 4 2 14-8 6c4 10 10 16 20 22l6-8 14 2 4 12c-4 10-14 14-24 10C28 74 16 52 18 32c0-8 4-12 8-14z" fill="#ffc24a" stroke="none"/><path d="M60 18c14 2 22 10 24 24M60 30c8 2 12 6 14 14"/></svg>
+      <svg id="ic2" width="200" height="200" viewBox="0 0 100 100" fill="none" stroke="#ffc24a" stroke-width="5" stroke-linecap="round"><path d="M50 10a38 38 0 1 1-18 72L10 90l8-21A38 38 0 0 1 50 10z"/><path d="M36 32c-4 8 2 22 16 30 6 3 12 2 14-3l-8-5-4 3c-4-2-8-6-10-12l3-4z" fill="#ffc24a" stroke="none"/></svg>
+    </div>
+    <div class="kw" id="foot" style="top:1380px;font-size:62px;color:#f6e7c8;line-height:1.4"></div>
+  </div>
+</div>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<div id="alert"></div><div id="vig"></div><div id="scan"></div><div id="flash"></div><div id="fade"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,d)=>clamp((t-a)/d);
+const H=(i,s)=>{const x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x)};
+const BEAT=60/124;
+
+// scene windows; hard cuts with zoom-whip entry
+const W={s1:[0,4.4],s2:[4.4,9.2],s3:[9.2,11.5],s4:[11.5,17.2],s5:[17.2,26]};
+const TR=[4.4,9.2,11.5,17.2];
+// impact events: t, x, y, ring, sparks, lines
+const EV=[
+ {t:.35,x:540,y:720,ring:1,sp:30,ln:0},{t:1.3,x:540,y:700,ring:1,sp:46,ln:0},{t:3.6,x:540,y:1200,ring:1,sp:36,ln:1},
+ {t:4.4,x:540,y:960,ring:0,sp:0,ln:1},{t:4.55,x:540,y:820,ring:1,sp:90,ln:0},{t:6.3,x:540,y:1600,ring:1,sp:30,ln:0},
+ {t:9.2,x:540,y:960,ring:0,sp:0,ln:1},{t:9.3,x:540,y:590,ring:1,sp:60,ln:0},{t:10.2,x:540,y:1560,ring:1,sp:40,ln:0},
+ {t:11.5,x:540,y:960,ring:0,sp:0,ln:1},{t:11.65,x:540,y:480,ring:1,sp:50,ln:0},{t:13.0,x:540,y:850,ring:1,sp:50,ln:0},{t:14.7,x:540,y:1220,ring:1,sp:50,ln:0},
+ {t:16.65,x:540,y:1530,ring:1,sp:80,ln:0},{t:17.2,x:540,y:960,ring:0,sp:0,ln:1},{t:18.1,x:540,y:330,ring:1,sp:60,ln:0},
+ {t:19.05,x:540,y:790,ring:1,sp:70,ln:0},{t:20.7,x:540,y:790,ring:1,sp:50,ln:0},{t:22.0,x:540,y:790,ring:1,sp:90,ln:1}
+];
+
+function words(id,txt){const e=$(id);e.innerHTML=txt.split(' ').map(w=>`<span>${w}</span>`).join('');return [...e.children];}
+const q1=words('q1','מסמך משפטי דחוף? הוא חייב להגיע היום!'),q1t=[.3,.7,1.1,1.9,2.3,2.7,3.0];
+const calm=words('calm','אל תילחצו');
+const tag=words('tag2','שליחויות משפטיות בשרון ובכל הארץ'),tagt=[1.9,2.25,2.9,3.35,3.7];
+const t3a=words('t3a','מסירה אישית'),t3b=words('t3b','ישר ליד הנמען');
+const t4=words('t4',"למה איתי-צ'יק?");
+const b4=words('brand4',"איתי-צ'יק שליחויות");
+const c1=words('cta1','חייגו עכשיו'),c2=words('cta2',"איתי-צ'יק שליחויות");
+const ft=words('foot','שליחויות משפטיות · חבילות ושירותים מהירים בכל הארץ');
+
+function slam(el,u,a,s0=2.6,tilt=-6){
+  if(u<a){el.style.opacity=0;return}
+  const v=seg(u,a,.3),e=back(v);
+  el.style.opacity=Math.min(1,v*5);
+  el.style.transform=`scale(${s0-(s0-1)*e}) rotate(${(1-e)*tilt}deg)`;
+  el.style.filter=`blur(${(1-v)*12}px)`;
+}
+function fadeOut(el,u,a,d=.2){if(u>=a)el.style.opacity=1-seg(u,a,d)}
+
+const bgc=$('bg').getContext('2d'),fx=$('fx').getContext('2d');
+function bg(t){
+  bgc.clearRect(0,0,1080,1920);
+  // drifting light leaks
+  for(let k=0;k<4;k++){
+    const x=540+430*Math.sin(t*.45+k*1.7),y=960+700*Math.sin(t*.31+k*2.3);
+    const g=bgc.createRadialGradient(x,y,0,x,y,520);
+    g.addColorStop(0,'rgba(255,138,0,.22)');g.addColorStop(1,'rgba(255,138,0,0)');
+    bgc.fillStyle=g;bgc.fillRect(0,0,1080,1920);
+  }
+  // rising embers
+  for(let i=0;i<110;i++){
+    const sp=30+H(i,1)*130,y=(H(i,2)*1920-sp*t+5760)%1920,x=H(i,3)*1080+Math.sin(t*1.3+i)*26;
+    bgc.globalAlpha=.2+.45*H(i,4)*(.6+.4*Math.sin(t*3+i));
+    bgc.fillStyle=H(i,5)>.5?'#ffb340':'#ff7a00';
+    bgc.beginPath();bgc.arc(x,y,1+H(i,6)*3.6,0,6.283);bgc.fill();
+  }
+  bgc.globalAlpha=1;
+}
+function drawFx(t){
+  fx.clearRect(0,0,1080,1920);
+  for(const e of EV){
+    const age=t-e.t;if(age<0||age>1.5)continue;
+    if(e.ring){const a=Math.max(0,1-age/.9);if(a>0){
+      for(let k=0;k<2;k++){const r=Math.max(0,age-k*.12)*1500;fx.strokeStyle=`rgba(255,${k?210:150},50,${a*(k?.6:1)})`;fx.lineWidth=(16*a+2);
+      fx.beginPath();fx.arc(e.x,e.y,r,0,6.283);fx.stroke();}}}
+    for(let i=0;i<e.sp;i++){
+      const a=H(i,e.t)*6.283,sp=250+H(i,e.t+3)*1100,life=1-age/1.2;if(life<=0)continue;
+      const x=e.x+Math.cos(a)*sp*age,y=e.y+Math.sin(a)*sp*age+700*age*age;
+      fx.globalAlpha=life;fx.fillStyle=H(i,e.t+7)>.5?'#ffd27a':'#ff8a00';
+      fx.beginPath();fx.arc(x,y,(2+H(i,e.t+5)*6)*life,0,6.283);fx.fill();
+      // trail
+      fx.strokeStyle=fx.fillStyle;fx.lineWidth=2*life;fx.beginPath();fx.moveTo(x,y);fx.lineTo(x-Math.cos(a)*sp*.04,y-Math.sin(a)*sp*.04-14*age);fx.stroke();
+    }
+    fx.globalAlpha=1;
+    if(e.ln&&age<.5){
+      const a0=1-age/.5;
+      for(let i=0;i<64;i++){
+        const a=i/64*6.283+H(i,9)*.1,r1=250+age*2200+H(i,8)*200,r2=r1+300+H(i,7)*500;
+        fx.strokeStyle=`rgba(255,${190+H(i,6)*60|0},110,${a0*.75})`;fx.lineWidth=2+H(i,5)*5;
+        fx.beginPath();fx.moveTo(540+Math.cos(a)*r1,960+Math.sin(a)*r1);fx.lineTo(540+Math.cos(a)*r2,960+Math.sin(a)*r2);fx.stroke();
+      }
+    }
+  }
+}
+
+function seek(t){
+  bg(t);drawFx(t);
+  // beat pulse + camera
+  const ph=(t%BEAT)/BEAT,pulse=Math.exp(-ph*5);
+  let punch=0,shake=0;
+  for(const e of EV){const a=t-e.t;if(a>=0&&a<.6&&(e.ring)){punch+=Math.exp(-a*9);shake+=Math.exp(-a*10)}}
+  punch=Math.min(punch,1.4);
+  const cam=$('cam');
+  cam.style.setProperty('--b',pulse.toFixed(3));
+  cam.style.transform=`translate(${Math.sin(t*95)*14*shake}px,${Math.cos(t*83)*14*shake}px) scale(${1+.012*pulse+.035*punch}) rotate(${Math.sin(t*70)*.5*shake}deg)`;
+  // transition flash
+  let fl=0;for(const b of TR){const a=t-b;if(a>=0)fl+=Math.exp(-a*10)}
+  $('flash').style.opacity=Math.min(.85,fl);
+  // scene visibility (hard cut + zoom whip)
+  for(const k in W){const [a,b]=W[k],on=t>=a&&(t<b||k==='s5'),el=$(k);
+    if(!on){el.style.opacity=0;continue}
+    const w=1-ease(seg(t,a,.3));el.style.opacity=1;
+    el.style.transform=`scale(${1+.35*w})`;el.style.filter=w>0.01?`blur(${w*14}px)`:'none';}
+  $('grid').style.opacity=(t>=11.5&&t<17.2)?.9:0;
+  $('grid').style.backgroundPosition=`${t*40}px ${-t*160}px`;
+
+  // ---- S1
+  {const u=t;
+   const left=Math.max(0,5-t*1.15);const s=Math.floor(left),cs=Math.floor((left-s)*100);
+   const tm=$('timer');tm.textContent=`00:0${s}.${String(cs).padStart(2,'0')}`;
+   tm.style.opacity=1-seg(u,3.3,.2);
+   tm.style.transform=`scale(${1+.08*Math.abs(Math.sin(u*Math.PI*1.15))})`;
+   $('alert').style.opacity=(u<3.5)?(.35+.3*Math.sin(u*16))*(1-seg(u,2.9,.6)):0;
+   const fl=ease(seg(u,0,.35)),y=-1100*(1-fl),rot=700*(1-fl)-4;
+   const sh=u>.35?Math.sin(u*40)*6*Math.exp(-(u-.35)*4):0;
+   $('doc').style.transform=`translate(${sh}px,${y+Math.sin(u*3)*8*(u>.5)}px) rotate(${rot}deg) scale(${1+.12*Math.exp(-(u-.35)*8)*(u>.35)})`;
+   $('doc').style.filter=`blur(${(1-fl)*10}px)`;
+   const st=seg(u,1.3,.18);$('stamp').style.opacity=st>0?1:0;
+   $('stamp').style.transform=`scale(${st>0?3.2-2.2*back(st):1}) rotate(-8deg)`;
+   $('doc').style.opacity=1-seg(u,3.4,.25);
+   q1.forEach((w,i)=>slam(w,u,q1t[i]));fadeOut($('q1'),u,3.4,.2);
+   calm.forEach(w=>slam(w,u,3.6,3));
+  }
+  // ---- S2
+  {const u=t-4.4;
+   const p=back(seg(u,.05,.55)),w=$('logoWrap');
+   w.style.transform=`scale(${3.2-2.2*p}) rotate(${(1-p)*-30}deg)`;
+   w.style.filter=`blur(${(1-seg(u,.05,.45))*18}px) brightness(${1+.9*Math.max(0,1-seg(u,.5,.8))+.15*pulse})`;
+   $('sweep').style.left=(-300+1700*seg(u,1.0,.9))+'px';
+   tag.forEach((wd,i)=>slam(wd,u,tagt[i],2.4,5));
+  }
+  // ---- S3
+  {const u=t-9.2;
+   const rp=back(seg(u,.0,.45));$('r3').style.transform=`scale(${rp}) rotate(${(1-rp)*120}deg)`;
+   const e=$('env');e.style.transform=`scale(${1.35-.35*ease(seg(u,0,.9))}) rotate(${-8*(1-ease(seg(u,0,.9)))}deg)`;
+   const cx=1300-1260*ease(seg(u,.05,.7));$('car').style.left=cx+'px';
+   $('car').style.filter=`blur(${Math.max(0,1-seg(u,.05,.7))*10}px)`;
+   $('car').style.transform=`translateY(${Math.sin(u*40)*3*(u<.8)}px) skewX(${-12*(1-ease(seg(u,.05,.7)))}deg)`;
+   t3a.forEach(wd=>slam(wd,u,.05+.05,2.6));t3b.forEach(wd=>slam(wd,u,.95,2.6));
+  }
+  // ---- S4
+  {const u=t-11.5,ct=[.1,1.5,3.2],dir=[1,-1,1];
+   t4.forEach((wd,i)=>slam(wd,u,0+i*.12,2.4));
+   ['c1','c2','c3'].forEach((id,i)=>{const el=$(id),a=ct[i],p=back(seg(u,a,.5));
+     el.style.opacity=u>=a?1:0;
+     const land=u-a-.35;
+     el.style.transform=`translateX(${dir[i]*(1-p)*1000}px) rotate(${dir[i]*(1-p)*14}deg) scale(${1+.05*Math.exp(-Math.max(0,land)*9)*(land>0)})`;
+     el.style.boxShadow=`0 0 ${50+70*Math.exp(-Math.max(0,u-a-.35)*5)+30*pulse}px rgba(255,138,0,.7)`;
+     const sw=el.querySelector('.sw');sw.style.left=(-200+1400*seg(u,a+.4,.7))+'px';
+     const svg=el.querySelector('svg');svg.style.transform=`scale(${1+.14*Math.sin(Math.max(0,u-a-.3)*10)*Math.exp(-Math.max(0,u-a-.3)*2)}) rotate(${Math.sin((u-a)*8)*6*Math.exp(-(u-a)*2)}deg)`;});
+   const c=$('chk');c.setAttribute('stroke-dasharray','60');c.setAttribute('stroke-dashoffset',60*(1-seg(u,3.9,.45)));
+   b4.forEach((wd,i)=>slam(wd,u,5.05+i*.1,2.8));
+  }
+  // ---- S5
+  {const u=t-17.2;
+   c2.forEach(wd=>slam(wd,u,-.5,1.5));
+   c1.forEach((wd,i)=>slam(wd,u,.85+i*.1,3));
+   const pp=back(seg(u,1.6,.6));$('pill').style.opacity=u>=1.6?1:0;
+   $('pill').style.transform=`scale(${pp*(1+.02*pulse)}) rotate(${(1-pp)*-10}deg)`;
+   const ps=$('psweep');ps.style.left=(-300+1500*(((u-2)*0.5)%1))+'px';
+   [['p1',1.9],['p2',3.5],['p3',4.8]].forEach(([id,a])=>slam($(id),u,a,2.8,0));
+   $('pd').style.opacity=u>=3.5?1:0;
+   for(let k=0;k<3;k++){const r=$('rp'+k);const ph=((u-2)*0.9+k/3)%1;
+     if(u>2.2){r.style.opacity=.55*(1-ph);r.style.transform=`scale(${1+.18*ph},${1+.5*ph})`}else r.style.opacity=0;}
+   const ic=ease(seg(u,2.7,.5));$('icons').style.opacity=ic;$('icons').style.transform=`translateY(${(1-ic)*80}px)`;
+   const ring=Math.max(0,Math.sin(u*5));
+   $('ic1').style.transform=`rotate(${Math.sin(u*34)*14*(Math.sin(u*2.6)>.3?1:0)}deg) scale(${1+.1*pulse})`;
+   $('ic2').style.transform=`scale(${1+.14*pulse}) translateY(${-14*Math.abs(Math.sin(u*4))}px)`;
+   ft.forEach((wd,i)=>slam(wd,u,3.7+i*.12,1.8,0));
+  }
+  $('fade').style.opacity=seg(t,25.3,.7);
+}
+window.seek=seek;seek(0);
+</script>
+</body>
+</html>
