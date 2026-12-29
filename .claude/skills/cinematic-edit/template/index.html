@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="he"><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<script src="assets/gsap.min.js"></script><script src="kit.js"></script></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="8.8" data-width="1920" data-height="1080" data-fps="25" data-motion-blur="on" style="position:relative;width:1920px;height:1080px;overflow:hidden">
+
+  <!-- SHOT A: text behind the subject. Plate and cutout share start, rate and trim, so they stay locked. -->
+  <div id="shotA" class="shot fill"><div id="camA" class="cam fill">
+    <video id="plateA" class="plate fill" src="assets/plate.mp4" data-start="0" data-duration="4" data-playback-rate="0.94" data-track-index="1" muted playsinline></video>
+    <div id="dimA" class="dim fill"></div>
+    <div class="behind fill">
+      <div id="t1" class="title glow" dir="rtl" style="top:70px;right:270px"><span id="t1n" class="ch" dir="ltr" style="min-width:1.75em;text-align:left">212</span> <span id="t1w" style="display:inline-block">אנשים</span></div>
+      <div id="t2" class="title glow" dir="rtl" style="top:70px;right:170px">איש אחד</div>
+    </div>
+    <video id="cutA" class="subject fill" src="assets/subject.webm" data-start="0" data-duration="4" data-playback-rate="0.94" data-track-index="2" muted playsinline></video>
+    <div class="front fill">
+      <i class="bubble" style="left:1530px;top:560px;width:250px;height:250px"></i><i class="bubble" style="left:70px;top:330px;width:150px;height:150px"></i><i class="bubble" style="left:1330px;top:480px;width:52px;height:52px"></i><i class="bubble" style="left:1660px;top:430px;width:80px;height:80px"></i>
+    </div>
+  </div>
+    <div id="slider" class="glass slider" dir="rtl" style="left:310px;top:872px;width:1300px;z-index:8"><span>צוות</span><div class="ticks" dir="ltr"><b id="knob" class="knob"></b></div><span id="sliderN" class="num">212</span></div>
+  </div>
+
+  <!-- SHOT B: grey still -> toggle -> colour and motion through strips -->
+  <div id="shotB" class="shot fill"><div id="camB" class="cam fill">
+    <img class="plate fill" src="assets/shotb.jpg"><div id="greyB" class="grey fill"></div><div class="dim fill" style="opacity:.45"></div>
+  </div>
+    <div id="strips" class="fill" style="z-index:5"></div>
+    <video id="vidB" class="fill" style="z-index:6;opacity:0" src="assets/shotb.mp4" data-start="4.8" data-duration="1.6" data-track-index="1" muted playsinline></video>
+    <div class="fill" style="z-index:7;background:radial-gradient(circle at 70% 48%,#000a,#0000 60%)"></div>
+    <div id="t3" class="title glow" dir="rtl" style="top:270px;left:760px;width:1160px;text-align:center;z-index:8">קפוא</div>
+    <div id="t4" class="title glow" dir="rtl" style="top:270px;left:760px;width:1160px;text-align:center;z-index:8">בתנועה</div>
+    <div id="toggle" class="glass toggle" style="left:1060px;top:590px;z-index:8"><div id="heat" class="heat"></div><div id="ball" class="ball">
+      <svg id="icoPause" viewBox="0 0 100 100"><rect x="36" y="32" width="9" height="36" rx="3"/><rect x="55" y="32" width="9" height="36" rx="3"/></svg>
+      <svg id="icoPlay" viewBox="0 0 100 100"><path d="M40 31 L70 50 L40 69Z" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></div></div>
+    <div id="ringB" class="fxring" style="left:1350px;top:550px;width:300px;height:300px;z-index:9"></div>
+  </div>
+
+  <!-- END CARD: pictures inside the letters, then white -->
+  <div id="shotC" class="shot fill"><div id="camC" class="cam fill">
+    <img class="plate fill" src="assets/shotb.jpg" style="filter:blur(26px) brightness(.5);transform:scale(1.1)">
+    <div id="t5" class="title glow" dir="rtl" style="top:330px;left:0;width:1920px;text-align:center;z-index:5;font-size:290px">איש אחד</div>
+    <div id="pill" class="glass" dir="rtl" style="left:660px;top:720px;width:600px;height:130px;z-index:5;display:grid;place-items:center;font-size:58px;font-weight:500">צוות שלם</div>
+  </div></div>
+  <div id="flash" class="flash fill"></div>
+  <audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="8.8" data-track-index="5"></audio>
+</div>
+<script>
+const $ = s => document.querySelector(s), tl = gsap.timeline({ paused: true }), B = n => Kit.beat(n, 75);
+Kit.shot(tl, "#shotA", 0, B(5)); Kit.shot(tl, "#shotB", B(5), B(8)); Kit.shot(tl, "#shotC", B(8));
+// A
+tl.fromTo("#camA", { scale: 1.14 }, { scale: 1.05, duration: 1.2, ease: "expo.out" }, 0);
+tl.fromTo("#slider", { y: 230, opacity: 0, rotation: 2 }, { y: 0, opacity: 1, rotation: 0, duration: .6, ease: "back.out(1.3)" }, .3);
+const K = f => f * $(".ticks").offsetWidth;   // knob position as a share of the track
+gsap.set("#knob", { x: K(.72) });
+tl.fromTo("#dimA", { opacity: 0 }, { opacity: 1, duration: .45, ease: "power1.inOut" }, B(1) - .12);     // darken BEFORE the type lands
+$("#t1w")._ch = Kit.split($("#t1w"));
+$("#t1")._ch = [$("#t1n"), ...$("#t1w")._ch];
+Kit.waveIn(tl, $("#t1"), B(1), { y: 80 });
+Kit.bubbles(tl, gsap.utils.toArray("#camA .bubble"), B(1) + .1);
+tl.to("#knob", { x: K(.02), duration: .8, ease: "power2.inOut" }, B(2));
+Kit.roll(tl, $("#sliderN"), 212, 1, B(2), .8); Kit.roll(tl, $("#t1n"), 212, 1, B(2), .8);
+Kit.waveOut(tl, $("#t1"), B(3) - .14); Kit.waveIn(tl, $("#t2"), B(3) - .04, { y: -70, rot: -12 });
+tl.fromTo("#knob", { boxShadow: "0 0 0px 0px #fff" }, { boxShadow: "0 0 90px 26px #fff", duration: .5, ease: "power2.in" }, B(4) - .5);
+Kit.impact(tl, "#camA", "#flash", B(4), { zoom: 1.24, settle: 1.12 });
+tl.to("#dimA", { opacity: 0, duration: .12 }, B(4)); tl.to("#knob", { boxShadow: "0 0 0px 0px #fff", x: K(.92), duration: .5, ease: "expo.out" }, B(4));
+tl.to("#t2", { scale: 2.6, opacity: 0, filter: "blur(18px)", duration: .3, ease: "power2.in" }, B(4)); tl.to("#camA .bubble", { opacity: 0, scale: 1.8, duration: .16 }, B(4));
+// B
+const n = 8, w = 1920 / n; for (let i = 0; i < n; i++) { const s = document.createElement("div"); s.className = "strip"; s.style.cssText = `left:${i * w}px;width:${w + 1}px;background:url(assets/shotb.jpg) ${-i * w}px 0/1920px 1080px;box-shadow:inset 2px 0 #ffffff70`; $("#strips").append(s); }
+tl.fromTo("#camB", { scale: 1.14 }, { scale: 1.04, duration: .8, ease: "expo.out" }, B(5));
+Kit.waveIn(tl, $("#t3"), B(5), { dur: .35, gap: .03, y: 40 });
+tl.fromTo("#toggle", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: "back.out(1.5)" }, B(5));
+tl.fromTo("#icoPlay", { opacity: 0 }, { opacity: 1, duration: .08 }, B(6)); tl.to("#icoPause", { opacity: 0, duration: .08 }, B(6));
+tl.to("#ball", { x: 340, duration: .28, ease: "back.out(1.4)" }, B(6) - .04); tl.to("#heat", { opacity: 1, duration: .2 }, B(6));
+Kit.stripsIn(tl, [...$("#strips").children], B(6) - .02, .5); Kit.ring(tl, "#ringB", B(6) + .06);
+tl.set("#vidB", { opacity: 1 }, B(6) + .56);
+Kit.waveOut(tl, $("#t3"), B(6) - .08); Kit.waveIn(tl, $("#t4"), B(6) + .04, { warm: "#ffc23d" });
+// C
+tl.fromTo("#flash", { opacity: 0 }, { opacity: .8, duration: .04, immediateRender: false }, B(8) - .04); tl.to("#flash", { opacity: 0, duration: .4, ease: "power2.out" }, B(8));
+tl.fromTo("#camC", { scale: 1.12 }, { scale: 1, duration: .7, ease: "expo.out" }, B(8));
+Kit.waveIn(tl, $("#t5"), B(8), { warm: "#ffd98a", gap: .05 });
+tl.fromTo("#pill", { scaleX: .3, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .5, ease: "back.out(1.3)" }, B(9));
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script></body></html>

@@ -1,0 +1,3 @@
+- `assets/plate.mp4`, `subject.webm`, `shotb.*`: from "Big Buck Bunny", (c) Blender Foundation, CC BY 3.0, peach.blender.org. Demo footage: replace with your own.
+- `assets/fonts`: Heebo, SIL Open Font License. `assets/gsap.min.js`: GSAP, standard "no charge" licence. `assets/sfx`: Pixabay, see its CREDITS.md.
+- `assets/music.wav`: synthesised test bed made for this template.

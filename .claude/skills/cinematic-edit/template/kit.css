@@ -1,0 +1,33 @@
+/* cinematic-edit kit: glass UI, glowing type, layer order. Sizes are for 1920x1080. */
+@font-face{font-family:"Heebo";font-weight:500;src:url(assets/fonts/heebo-hebrew-500-normal.woff2);unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:500;src:url(assets/fonts/heebo-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Heebo";font-weight:800;src:url(assets/fonts/heebo-hebrew-800-normal.woff2);unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:800;src:url(assets/fonts/heebo-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:Heebo,sans-serif;color:#fff}
+.fill{position:absolute;inset:0;width:100%;height:100%}
+.fill video,video.fill,.fill img{object-fit:cover}
+/* LAYERS inside a .cam: plate 1 / dim 2 / behind-text 3 / subject 4 / front 5. The dim sits UNDER the subject. */
+.plate{z-index:1}.dim{z-index:2;background:linear-gradient(#0b1626cc,#0b162688);opacity:0}.behind{z-index:3}.subject{z-index:4}.front{z-index:5}
+.grey{z-index:4;background:#808080;mix-blend-mode:saturation}
+.cam,.shot{transform-origin:50% 50%;overflow:hidden}
+.title{position:absolute;font-weight:800;font-size:250px;line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.title .ch{display:inline-block;will-change:transform,filter}
+.glow{text-shadow:0 0 .03em #fff,0 0 .1em #dff0ffcc,0 0 .28em #9fd0ff88}
+/* rgb edges, like a lens under stress; use on hits only */
+.rgb{text-shadow:-.02em 0 #ff2e6a99,.02em 0 #28d7ff99,0 0 .12em #fffc}
+.glass{position:absolute;border-radius:999px;background:linear-gradient(180deg,#ffffff24,#ffffff08 45%,#00000030);backdrop-filter:blur(9px) saturate(1.5) brightness(.82);box-shadow:0 18px 50px #0007,inset 0 1px 0 #fff9,inset 0 -10px 24px #ffffff14}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;background:conic-gradient(from 210deg,#fff,#7fe3ff,#ffffff55,#c9a2ff,#ffffffcc,#ffc48a,#ffffff44,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.slider{display:flex;align-items:center;gap:44px;padding:0 60px;height:136px;font-weight:500;font-size:54px}
+.ticks{position:relative;flex:1;height:44px;background:repeating-linear-gradient(90deg,#fffd 0 3px,transparent 3px 29px)}
+.knob{position:absolute;top:50%;left:0;width:112px;height:96px;margin:-48px 0 0 -56px;border-radius:60px;background:#fff;box-shadow:0 0 0 0 #fff}
+.knob::after{content:"";position:absolute;inset:32px 44px;background:repeating-linear-gradient(90deg,#889 0 3px,transparent 3px 10px)}
+.num{min-width:2.1em;font-variant-numeric:tabular-nums;direction:ltr}
+.toggle{width:560px;height:220px}
+.toggle .heat{position:absolute;inset:8px;border-radius:inherit;background:radial-gradient(circle at 30% 40%,#ffd45e,#ff5a36 45%,#c4143c);opacity:0}
+.toggle .ball{position:absolute;top:14px;left:14px;width:192px;height:192px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff6,#ffffff10 45%,#0006);box-shadow:inset 0 0 0 4px #ffffffb0,0 10px 30px #0008}
+.toggle svg{position:absolute;inset:0;width:100%;height:100%;fill:#fff}
+.bubble{position:absolute;border-radius:50%;backdrop-filter:blur(3px) brightness(1.12);background:radial-gradient(circle at 32% 26%,#fff5,transparent 38%,#ffffff14 70%);box-shadow:inset 0 0 0 2px #ffffffa0,inset 7px 0 14px #ff9a5a55,inset -7px 0 14px #6fd0ff66}
+.flash{z-index:20;background:radial-gradient(circle,#fff,#fff8 60%,#fff2);opacity:0;pointer-events:none}
+.strip{position:absolute;top:0;height:100%;overflow:hidden}
+.fxring{position:absolute;border-radius:50%;border:8px solid #fff;box-shadow:0 0 40px #fff,inset 0 0 40px #fff8;opacity:0}
